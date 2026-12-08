@@ -2,6 +2,8 @@
 
 A BeatStars-inspired beats marketplace prototype. Click **Click to enter** on the welcome screen to open the storefront.
 
+**Live:** https://bricksdamane.vercel.app
+
 ## Run it
 
 No build step or dependencies. Fonts are bundled locally, so it works offline.
