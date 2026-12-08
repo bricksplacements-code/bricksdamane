@@ -1,0 +1,150 @@
+/* ============================================================
+   BRICKS — landing screen
+   ============================================================ */
+
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  transition: opacity 0.55s ease, transform 0.75s var(--ease), filter 0.55s ease;
+}
+
+.landing.is-leaving {
+  opacity: 0;
+  transform: scale(1.035);
+  filter: blur(9px);
+  pointer-events: none;
+}
+
+/* Very faint vignette + grain so the "blank" screen has depth */
+.landing__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 40% at 50% 46%, rgba(255, 255, 255, 0.055), transparent 72%),
+    radial-gradient(60% 55% at 50% 110%, rgba(0, 106, 255, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.landing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.landing__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.landing__title {
+  font-family: var(--font-display);
+  font-size: clamp(90px, 17vw, 224px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 25%, #b9b9b9 78%, #8a8a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  animation: landingRise 1.1s var(--ease) both;
+}
+
+.landing__enter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: clamp(26px, 5vh, 52px);
+  padding: 10px 2px 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: color 0.25s, letter-spacing 0.35s var(--ease);
+  animation: landingRise 1s 0.22s var(--ease) both;
+}
+
+.landing__enter::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition: transform 0.35s var(--ease), background 0.25s;
+}
+
+.landing__enter:hover {
+  color: #fff;
+  letter-spacing: 0.34em;
+}
+
+.landing__enter:hover::after {
+  background: var(--blue);
+  transform: scaleX(1);
+}
+
+.landing__caret {
+  width: 7px;
+  height: 13px;
+  margin-left: 4px;
+  background: var(--blue-bright);
+  animation: caretBlink 1.1s steps(1) infinite;
+}
+
+.landing__enter:hover .landing__caret {
+  background: #fff;
+}
+
+@keyframes landingRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .landing__title {
+    font-size: clamp(76px, 23vw, 140px);
+  }
+
+  .landing__enter {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+  }
+
+  .landing__enter:hover {
+    letter-spacing: 0.27em;
+  }
+}
