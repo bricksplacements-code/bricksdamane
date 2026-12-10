@@ -5,6 +5,45 @@
 window.BRICKS_DATA = {
   genres: ["All", "Trap", "Drill", "R&B", "Hip-Hop", "Pop", "Afrobeats", "Lo-Fi"],
 
+  licenseTiers: [
+    {
+      id: "basic",
+      name: "Basic Lease",
+      multiplier: 1,
+      tagline: "Drop it on streaming and keep the momentum going.",
+      features: [
+        "MP3 + WAV untagged files",
+        "10,000 streams / 1,000 sales",
+        "Non-exclusive · credit required",
+        "Use in one commercial release"
+      ]
+    },
+    {
+      id: "premium",
+      name: "Premium Lease",
+      multiplier: 3,
+      tagline: "For records that are built to travel.",
+      features: [
+        "Trackout stems + WAV + MP3",
+        "250,000 streams / 25,000 sales",
+        "Non-exclusive · credit required",
+        "Unlimited music videos"
+      ]
+    },
+    {
+      id: "exclusive",
+      name: "Exclusive",
+      multiplier: 15,
+      tagline: "Own the beat outright — it leaves the store.",
+      features: [
+        "Full stems + master ownership",
+        "Unlimited streams and sales",
+        "Producer removes beat from catalog",
+        "Signed split sheet included"
+      ]
+    }
+  ],
+
   beats: [
     {
       id: 1,
@@ -17,6 +56,7 @@ window.BRICKS_DATA = {
       price: 29.99,
       duration: 154,
       theme: "violet",
+      art: "assets/covers/midnight-run.jpg",
       badge: "New"
     },
     {
@@ -219,6 +259,7 @@ window.BRICKS_DATA = {
   producers: [
     {
       name: "Kairo",
+      slug: "kairo",
       initials: "KA",
       beats: 142,
       sales: "24.1K",
@@ -227,6 +268,7 @@ window.BRICKS_DATA = {
     },
     {
       name: "NOVA",
+      slug: "nova",
       initials: "NV",
       beats: 98,
       sales: "18.7K",
@@ -235,6 +277,7 @@ window.BRICKS_DATA = {
     },
     {
       name: "Sable",
+      slug: "sable",
       initials: "SB",
       beats: 76,
       sales: "12.4K",
@@ -243,6 +286,7 @@ window.BRICKS_DATA = {
     },
     {
       name: "Dizzy",
+      slug: "dizzy",
       initials: "DZ",
       beats: 61,
       sales: "9.2K",

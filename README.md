@@ -25,9 +25,40 @@ Then open <http://localhost:8000>.
   - top producer cards with follow toggles
   - seller call-to-action banner and footer
   - persistent bottom player with working play/pause, skip, seek, shuffle, repeat and volume controls
-- **Persistence** — likes, cart and volume are saved in `localStorage`.
+- **Discover** — editor's pick spotlight, featured beats, genres and producers to watch.
+- **All beats** — full catalog with genre filters, live search and empty states.
+- **Charts** — weekly top 10 ranked by plays, saves and sales.
+- **Producers** — producer directory, plus deep-linkable producer profiles with stats, follow and catalog.
+- **Upload** — seller flow with beat metadata form and dropzone.
+- **Pricing** — three license tiers and a licensing FAQ.
+- **Beat detail** — deep-linkable pages with artwork, metadata, license selection, likes, cart and related beats.
+- **Cart drawer** — slide-in cart with quantity-free beat lines, live subtotal, checkout form and order confirmation.
+- **Real audio** — each beat is synthesized in the browser with the Web Audio API from its BPM, key and genre, then looped. No audio files are bundled.
+- **Persistence** — likes, cart (with selected license), follows and volume are saved in `localStorage`.
 
-Search shortcuts: `⌘K` / `Ctrl+K` focus search, `/` focuses search, `Esc` closes the mobile menu. The player simulates playback (no audio files are bundled).
+## Routes
+
+| Hash | View |
+| --- | --- |
+| `#home` | Home |
+| `#discover` | Discover |
+| `#beats` | All beats |
+| `#producers` | Producers |
+| `#charts` | Charts |
+| `#upload` | Upload a beat |
+| `#pricing` | Licensing |
+| `#beat/<id>` | Beat detail |
+| `#producer/<slug>` | Producer profile |
+
+Any other hash falls back to the welcome screen.
+
+## Licenses
+
+Every paid beat offers **Basic**, **Premium** and **Exclusive** leases. The Basic tier uses the beat's list price; Premium and Exclusive multiply it. Free beats use a single **Free Download** tier. The detail page shows tier features and adds the selected license to the cart.
+
+## Shortcuts
+
+`⌘K` / `Ctrl+K` focus search, `/` focuses search, `Space` toggles playback, `Esc` closes the mobile menu or cart drawer. The player synthesizes a short loop per beat, so previews are audible with no network requests.
 
 ## Structure
 
@@ -39,12 +70,15 @@ css/
   home.css        app shell, sidebar, topbar, hero, sections
   covers.css      cover artwork, beat cards, producers
   player.css      bottom player
+  views.css       routed pages, detail, cart drawer, forms
   responsive.css  tablet and mobile breakpoints
 js/
-  data.js         demo beats and producers
-  app.js          routing, rendering, player, interactions
+  data.js         demo beats, producers, license tiers
+  audio.js        Web Audio loop synthesizer
+  app.js          routing, rendering, cart, player, interactions
 assets/
   favicon.svg
+  covers/         real cover artwork
   fonts/          Bebas Neue, Schibsted Grotesk, JetBrains Mono
 ```
 
