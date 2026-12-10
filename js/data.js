@@ -54,9 +54,10 @@ window.BRICKS_DATA = {
       bpm: 142,
       key: "F# min",
       price: 29.99,
-      duration: 154,
+      duration: 84,
       theme: "violet",
       art: "assets/covers/midnight-run.jpg",
+      audio: "assets/audio/midnight-run.mp3",
       badge: "New"
     },
     {

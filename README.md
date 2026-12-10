@@ -33,7 +33,7 @@ Then open <http://localhost:8000>.
 - **Pricing** — three license tiers and a licensing FAQ.
 - **Beat detail** — deep-linkable pages with artwork, metadata, license selection, likes, cart and related beats.
 - **Cart drawer** — slide-in cart with quantity-free beat lines, live subtotal, checkout form and order confirmation.
-- **Real audio** — each beat is synthesized in the browser with the Web Audio API from its BPM, key and genre, then looped. No audio files are bundled.
+- **Real audio** — Midnight Run streams `assets/audio/midnight-run.mp3`; every other beat is synthesized in the browser with the Web Audio API from its BPM, key and genre, then looped. If the file can't be loaded, the engine falls back to the synthesized loop.
 - **Persistence** — likes, cart (with selected license), follows and volume are saved in `localStorage`.
 
 ## Routes
@@ -58,7 +58,7 @@ Every paid beat offers **Basic**, **Premium** and **Exclusive** leases. The Basi
 
 ## Shortcuts
 
-`⌘K` / `Ctrl+K` focus search, `/` focuses search, `Space` toggles playback, `Esc` closes the mobile menu or cart drawer. The player synthesizes a short loop per beat, so previews are audible with no network requests.
+`⌘K` / `Ctrl+K` focus search, `/` focuses search, `Space` toggles playback, `Esc` closes the mobile menu or cart drawer. The player streams real previews where a file exists and synthesizes a short loop for the rest, so every beat is audible.
 
 ## Structure
 
@@ -78,6 +78,7 @@ js/
   app.js          routing, rendering, cart, player, interactions
 assets/
   favicon.svg
+  audio/          real audio previews
   covers/         real cover artwork
   fonts/          Bebas Neue, Schibsted Grotesk, JetBrains Mono
 ```

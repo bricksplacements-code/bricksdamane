@@ -24,6 +24,8 @@
 
   const bufferCache = new Map();
   const pending = new Map();
+  const fileCache = new Map();
+  const pendingFiles = new Map();
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -306,6 +308,29 @@
     return pending.get(beat.id);
   }
 
+  async function loadFile(context, url) {
+    if (fileCache.has(url)) return fileCache.get(url);
+    if (!pendingFiles.has(url)) {
+      const task = fetch(url)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Unable to load ${url}`);
+          return response.arrayBuffer();
+        })
+        .then((data) => context.decodeAudioData(data))
+        .then((buffer) => {
+          fileCache.set(url, buffer);
+          pendingFiles.delete(url);
+          return buffer;
+        })
+        .catch((error) => {
+          pendingFiles.delete(url);
+          throw error;
+        });
+      pendingFiles.set(url, task);
+    }
+    return pendingFiles.get(url);
+  }
+
   class Engine {
     constructor() {
       this.context = null;
@@ -361,11 +386,24 @@
       const token = ++this.token;
       this.beat = beat;
 
-      let buffer;
-      try {
-        buffer = await getLoop(beat);
-      } catch {
-        return false;
+      let buffer = null;
+      let isFile = false;
+
+      if (beat.audio) {
+        try {
+          buffer = await loadFile(context, beat.audio);
+          isFile = true;
+        } catch {
+          buffer = null;
+        }
+      }
+
+      if (!buffer) {
+        try {
+          buffer = await getLoop(beat);
+        } catch {
+          return false;
+        }
       }
 
       if (token !== this.token) return false;
@@ -373,7 +411,7 @@
       this.stopSource();
       const source = context.createBufferSource();
       source.buffer = buffer;
-      source.loop = true;
+      source.loop = !isFile;
       source.connect(this.gain);
       const offset = buffer.duration > 0 ? offsetSeconds % buffer.duration : 0;
       source.start(0, Math.max(0, offset));
