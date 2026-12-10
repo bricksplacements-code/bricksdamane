@@ -32,9 +32,10 @@ Then open <http://localhost:8000>.
 - **Upload** — seller flow with beat metadata form and dropzone.
 - **Pricing** — three license tiers and a licensing FAQ.
 - **Beat detail** — deep-linkable pages with artwork, metadata, license selection, likes, cart and related beats.
-- **Cart drawer** — slide-in cart with quantity-free beat lines, live subtotal, checkout form and order confirmation.
+- **Cart drawer** — slide-in cart with quantity-free beat lines, live subtotal, checkout form and order confirmation with per-item download buttons.
 - **Real audio** — Midnight Run streams `assets/audio/midnight-run.mp3`; every other beat is synthesized in the browser with the Web Audio API from its BPM, key and genre, then looped. If the file can't be loaded, the engine falls back to the synthesized loop.
 - **Persistence** — likes, cart (with selected license), follows and volume are saved in `localStorage`.
+- **Downloads** — after checkout, each purchased line gets a download button. Midnight Run serves its real MP3 pack; other beats are encoded to a WAV preview in the browser from the synthesized loop.
 
 ## Routes
 

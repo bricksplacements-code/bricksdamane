@@ -188,6 +188,7 @@
   let route = { name: "landing", param: "" };
   let cartStep = "cart";
   let lastOrder = "";
+  let lastPurchase = [];
   let drawerCloseTimer = 0;
   let lastFocus = null;
 
@@ -1385,8 +1386,29 @@
       els.cartBody.innerHTML = `<div class="cart-success">
         <span class="cart-success__icon">${icon("check")}</span>
         <h3>Order confirmed</h3>
-        <p>Your license and download links are on the way to your inbox.</p>
+        <p>Your pack is ready. Files are also on the way to your inbox.</p>
         <p class="mono-label">Order BRK-${escapeHTML(lastOrder || "000000")}</p>
+        ${
+          lastPurchase.length
+            ? `<div class="cart-success__items">
+                ${lastPurchase
+                  .map(
+                    ({ beat, tier }) => `<article class="cart-success__item">
+                      ${coverMarkup(beat, { xs: true })}
+                      <div class="cart-success__meta">
+                        <strong>${escapeHTML(beat.title)}</strong>
+                        <span>${escapeHTML(tier.name)} · ${beat.audio ? "MP3 download" : "WAV preview"}</span>
+                      </div>
+                      <button class="btn btn--ghost btn--sm cart-success__download" type="button"
+                        data-action="download-pack" data-id="${beat.id}" data-tier="${tier.id}">
+                        ${icon("download")}Download
+                      </button>
+                    </article>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
       </div>`;
       els.cartFoot.innerHTML = `<button class="btn btn--primary btn--lg drawer__cta" type="button" data-action="close-cart">Keep browsing</button>`;
       return;
@@ -1480,7 +1502,10 @@
   }
 
   function completeOrder() {
-    if (cartEntries().length === 0) return;
+    const entries = cartEntries();
+    if (entries.length === 0) return;
+
+    lastPurchase = entries;
     lastOrder = String(Math.floor(100000 + Math.random() * 900000));
     cartStep = "success";
     state.cart.clear();
@@ -1488,6 +1513,54 @@
     updateCartBadge();
     syncCartUI();
     toast("Order confirmed — check your inbox", "check");
+  }
+
+  async function downloadPack(button) {
+    const beat = byId.get(Number(button.dataset.id));
+    if (!beat) return;
+
+    const tier = button.dataset.tier || "basic";
+    const base = `${slugify(beat.title)}-${tier}`;
+    let href = beat.audio || "";
+    let filename = `${base}.mp3`;
+    let objectUrl = "";
+
+    if (!href) {
+      if (!audio || typeof audio.renderPreview !== "function") {
+        toast("Download isn’t available in this browser", "x");
+        return;
+      }
+
+      const original = button.innerHTML;
+      button.disabled = true;
+      button.innerHTML = `${icon("clock")}Preparing…`;
+
+      try {
+        const blob = await audio.renderPreview(beat);
+        objectUrl = URL.createObjectURL(blob);
+        href = objectUrl;
+        filename = `${base}.wav`;
+      } catch {
+        button.disabled = false;
+        button.innerHTML = original;
+        toast("Could not prepare that download", "x");
+        return;
+      }
+
+      button.disabled = false;
+      button.innerHTML = original;
+    }
+
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = filename;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    if (objectUrl) window.setTimeout(() => URL.revokeObjectURL(objectUrl), 5000);
+    toast(`Downloading “${beat.title}”`, "download");
   }
 
   /* ---------------- Menu ---------------- */
@@ -1718,6 +1791,10 @@
 
       case "checkout-back":
         renderCart("cart");
+        break;
+
+      case "download-pack":
+        downloadPack(target);
         break;
 
       case "dropzone":
